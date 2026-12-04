@@ -1895,6 +1895,7 @@ const verknuepfungen = [
   { muster: "Wind im Taiyang", kombi: "Wind-Kälte (Taiyang): Punkte?" },
   { muster: "Wind Hitze greift die Lunge an", kombi: "Wind-Hitze (Wei Fen): Punkte?" },
   { muster: "Wei Fen Syndrom", kombi: "Wind-Hitze (Wei Fen): Punkte?" }
+  ];
   verknuepfungen.push(
   { muster: "Milz Yang Mangel / Schwäche", kombi: "Milz-Qi-Mangel: Punkte?" },
   { muster: "Milz kann Blut nicht kontrollieren", kombi: "Milz-Qi-Mangel: Punkte?" },
@@ -1914,7 +1915,6 @@ const verknuepfungen = [
   { muster: "Wind im Taiyang", kombi: "Nackenschmerz / Nackensteifheit: Punkte?" },
   { muster: "Leber Blut Stau / Stase / Stagnation", kombi: "Blut-Stase im Uterus: Punkte?" },
   { muster: "Fülle Kälte im Uterus", kombi: "Blut-Stase im Uterus: Punkte?" }
-);
 
 ];
   // Element-Zuordnung nach sub-Feld
@@ -2019,6 +2019,7 @@ function onItemChange() {
 }
 
 function rebuildCards() {
+  herbCheckBackup = null;
   const checked = Array.from(topicContainer.querySelectorAll(".topic-items input:checked")).map(cb => cb.value);
   let raw = [];
   themen.forEach(t => {
