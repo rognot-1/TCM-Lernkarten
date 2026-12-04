@@ -1504,6 +1504,18 @@ const phytotherapieData = [
   { frage: "Knotige Braunwurz", antwort: "Lateinisch: Scrophularia nodosa\nTCM-Qualitäten: Kühl, bitter/süss. Funktionskreis: Lunge, Leber, Niere, Magen.\nInhaltsstoffe: Iridoide (Harpagosid), Flavonoide, Saponine, Gerbstoffe.\nWirkung (TCM): Hitze eliminieren, Toxine ausleiten, Nässe trocknen, Qi regulieren.\nWirkung (Phyto): Lymphagog, antiinflammatorisch, alterativ, diuretisch, mild laxierend, immunstimulierend.\nRisiken: Nicht in Schwangerschaft; bei akuten Entzündungen der Nieren vorsichtig.", sub: "Phytotherapie" },
   { frage: "Brennnessel", antwort: "Lateinisch: Urtica urens (oder dioica)\nTCM-Qualitäten: Warm/neutral/kühl, scharf. Funktionskreis: Blase, Lunge, Gedärme, Uterus, Niere, Leber, Milz.\nInhaltsstoffe: Flavonoide, Rutin, Mineralstoffe, Kieselsäure.\nWirkung (TCM): Blut tonisieren, Adstringieren, Qi und Yang tonisieren.\nWirkung (Phyto): Diuretisch, blutstillend, galaktagog, tonisierend.\nRisiken: Nieren-/Herzinsuffizienz beachten; Prostata abklären.", sub: "Phytotherapie" }
 ];
+
+  // CAM-Heilpflanzenzubereitung (Pao Zhi)
+const paozhiData = [
+  // --- Tee-Zubereitungen ---
+  { frage: "Tee: Infus (Aufguss)", antwort: "Definition: Häufigste Zubereitungsart.\nZubereitung: Droge mit 200 ml kochendem Wasser übergiessen, bedeckt 3–10 Min. ziehen lassen.\nGeeignet für: Blüten, Blätter, stark zerkleinerte Wurzeln.\nLöst: Saponine, Bitterstoffe, ätherische Öle, Alkaloide, Gerbstoffe.\nHinweis: Teefarbe ist kein Kriterium für den Wirkstoffgehalt. Keimreduktion auf ca. 10%.", sub: "Tee" },
+  { frage: "Tee: Mazerat (Kaltwasserauszug)", antwort: "Definition: Kaltauszug.\nZubereitung: Zerkleinerte Pflanze in kaltes Wasser legen, 1–5 Std. ziehen lassen, absieben.\nGeeignet für: Schleimstoffhaltige Drogen (z.B. Eibisch) – unerwünschte Stoffe (z.B. Viscotoxin bei Mistel) lösen sich nicht.\nHinweis: Schleimpflanzen können schnell schimmeln – immer frisch zubereiten.", sub: "Tee" },
+  { frage: "Tee: Dekokt (Abkochen)", antwort: "Definition: Abkochung.\nZubereitung: Droge zerkleinern, mit kaltem Wasser zum Sieden bringen, 5–15 Min. kochen.\nGeeignet für: Rinden, Wurzeln.\nLöst: Schwer lösliche Inhaltsstoffe (z.B. Kieselsäure).\nHinweis: Je härter die Rinde/Wurzel, desto länger die Kochzeit. Grösste Keimreduktion.", sub: "Tee" },
+  { frage: "Tee-Mischung: Die 4 Bestandteile", antwort: "Ziel: 3–5 Pflanzen kombinieren, die sich unterstützen und geschmacklich harmonieren.\n1. Remedium cardinale (Hauptmittel): Bestimmt die Richtung der Heilwirkung.\n2. Adjuvans (Begleitmittel): Verstärkt die Wirkung des Hauptmittels.\n3. Korrigens (Geschmackskorrigens): Verbessert Geschmack und Verträglichkeit.\n4. Konstituens (Füll-/Schmuckdroge): Schönes Aussehen, Wirksamkeit zweitrangig (z.B. Ringelblumen).", sub: "Tee" },
+  { frage: "Tee: Anwendung & Dosierung", antwort: "Dosierung: 1 gestrichener TL Droge auf 1 Tasse Wasser (150–200 ml).\nTagesmenge: 2–3 Tassen.\nKinder: Halbe Dosierung.\nDauer: Teekur 4–6 Wochen, danach pausieren oder Rezept wechseln.\nBitterstoffe: ½ Std. vor der Mahlzeit einnehmen.", sub: "Tee" },
+  { frage: "Tee: Rezeptur-Abkürzungen", antwort: "Rp. = Recipe (Rezept)\naa. = ana partes aequales (zu gleichen Teilen)\nM.f. = misce fiat (Mische und mache daraus)\nspec. = species (Tee)\nD.S. = da signa (Dosierung/Einnahme)\nconc./concisus = geschnitten\ntot./totus = ganz\ncont./contusus = zerstossen\npulv./pulvis = pulverisiert", sub: "Tee" }
+];
+  
 /* ============ THEMEN ============ */
 const themen = [];
 
@@ -1714,6 +1726,12 @@ themen.push({
   label: "CAM: Rezepturen",
   kategorie: "CAM-Rezepturen",
   builder: () => camRezepturData.map(d => ({ front: d.frage, back: d.antwort, sub: d.sub }))
+});
+  themen.push({
+  id: "paozhi",
+  label: "CAM: Heilpflanzenzubereitung (Pao Zhi)",
+  kategorie: "CAM-Heilpflanzenzubereitung",
+  builder: () => paozhiData.map(d => ({ front: d.frage, back: d.antwort, sub: d.sub }))
 });
 themen.push({
   id: "lok_lu_di",
