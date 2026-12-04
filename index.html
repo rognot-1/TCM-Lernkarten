@@ -1557,8 +1557,8 @@ const tcmGrundlagenData = [
 ];
   
 /* ============ THEMEN ============ */
+  
 const themen = [];
-
 gruppenData.forEach(g => {
   themen.push({ id: "gruppe_" + g.id + "_konzept", label: g.name + " – Konzept", kategorie: "Akupunktur-Gruppen", builder: () => [{ front: g.konzept.frage, back: g.konzept.antwort, sub: g.name }] });
   themen.push({ id: "gruppe_" + g.id + "_liste", label: g.name + " – Punkte", kategorie: "Akupunktur-Gruppen", builder: () => [{ front: g.liste.frage, back: g.liste.antwort, sub: g.name }] });
