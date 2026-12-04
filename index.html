@@ -2392,15 +2392,27 @@ function checkHerbs() {
   const herbsText = match[1].replace(/\(.*?\)/g, ""); // Klammern entfernen (z.B. (Si Jun Zi Tang))
   const herbList = herbsText.split(/,\s*|\s*\+\s*/).map(h => h.trim()).filter(h => h.length > 0);
 
-  // Finde die passenden Karten in camArzneiData
-  let newCards = [];
-  herbList.forEach(herbName => {
-    // Suche in den Arzneimitteln nach dem Namen (vor dem Komma oder als exakter Treffer)
-    const found = camArzneiData.find(d => d.frage.toLowerCase().includes(herbName.toLowerCase()));
-    if (found) {
-      newCards.push({ front: found.frage, back: found.antwort, sub: found.sub, uid: "herb_" + found.frage });
-    }
-  });
+   // Schreibweisen-Hilfe für Rezepturen -> Einzelarzneien
+ const herbAliases = {
+   "xing ren": "ku xing ren",
+   "mai men dong": "mai dong",
+   "tian men dong": "tian dong",
+   "jing mi": "geng mi",
+   "fu shen": "fu ling",
+   "shui niu jiao": "xi jiao",
+   "ju hong": "chen pi"
+ };
+
+ // Finde die passenden Karten in camArzneiData
+ let newCards = [];
+ herbList.forEach(herbName => {
+   const searchKey = herbAliases[herbName.toLowerCase()] || herbName.toLowerCase();
+   const found = camArzneiData.find(d => d.frage.toLowerCase().includes(searchKey));
+   if (found) {
+     newCards.push({ front: found.frage, back: found.antwort, sub: found.sub, uid: "herb_" + found.frage });
+   }
+ });
+
 
   if (newCards.length > 0) {
     // Backup der aktuellen Position speichern
