@@ -1742,11 +1742,11 @@ themen.push({
   kategorie: "CAM-Rezepturen",
   builder: () => camRezepturData.map(d => ({ front: d.frage, back: d.antwort, sub: d.sub }))
 });
- themen.push({
+themen.push({
   id: "paozhi_west",
   label: "Zubereitung: Tee, Tinktur & Salbe",
   kategorie: "Heilpflanzenzubereitung (West)",
-  builder: () => paozhiData.filter(d => d.sub === "Tee" || d.sub === "Tinktur" || d.sub === "Salbe").map(d => ({ front: d.frage, back: d.antwort, sub: d.sub }))
+  builder: () => paozhiData.map(d => ({ front: d.frage, back: d.antwort, sub: d.sub }))
 });
   themen.push({
   id: "paozhi_tcm",
