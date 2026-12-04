@@ -39,6 +39,11 @@
   .card-sub { font-size:.75rem; color:var(--muted); margin-top:.6rem; text-align:left; width:100%; }
   .hint { font-size:.75rem; color:var(--muted); margin-top:.5rem; text-align:center; }
   .progress { font-size:.85rem; color:var(--muted); margin-bottom:.5rem; }
+   .progress-bar-wrap { width:100%; max-width:620px; height:8px; background:#dde5ec; border-radius:99px; overflow:hidden; margin-bottom:.6rem; }
+ .progress-bar-fill { height:100%; width:0%; background:#2e7d32; transition:width .3s ease; }
+ .backup-btns { display:flex; gap:.4rem; justify-content:center; margin-top:.4rem; flex-wrap:wrap; }
+ .backup-btns button { font-size:.75rem; padding:.25rem .6rem; }
+
   .nav { display:flex; gap:.5rem; }
   .nav button { min-width:100px; }
   .footer { margin-top:2rem; font-size:.75rem; color:var(--muted); text-align:center; max-width:600px; }
@@ -120,13 +125,14 @@
 </div>
 
 <div class="progress" id="progress">Keine Karten ausgewählt</div>
-
-  <div class="bookmark-count" style="margin-top:.5rem;">Gemerkt: <span id="bookmarkCount">0</span></div>
-
-  <div class="nav" style="margin-top:1rem;">
-  <button id="prevBtn">← Zurück</button>
-  <button id="bookmarkBtn">☆ Merken</button>
-  <button id="nextBtn" class="primary">Weiter →</button>
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+<div class="bookmark-count" style="margin-top:.3rem; font-size:.85rem; color:var(--muted);">Gemerkt: <span id="bookmarkCount">0</span> · Beherrscht: <span id="masteredCount">0</span></div>
+<div class="backup-btns">
+ <button id="exportBtn" title="Merkliste als Datei sichern">⬇ Merkliste sichern</button>
+ <button id="importBtn" title="Gesicherte Merkliste laden">⬆ Merkliste laden</button>
+ <button id="clearMasteredBtn" title="Beherrschte Karten wieder einblenden">↺ Beherrschte zurücksetzen</button>
+ <button id="masteredBtn" style="border-color:#2e7d32; color:#2e7d32;">
+ <input type="file" id="importFile" accept=".json" style="display:none;">
 </div>
   
 <div class="card-wrap">
@@ -2109,6 +2115,8 @@ themen.push({ id: "mix_leitbahn", label: "Mix: Leitbahnen Anfang/Ende", kategori
 let cards = [];
 let currentIndex = 0;
 let bookmarks = new Set(JSON.parse(localStorage.getItem("tcm_bookmarks") || "[]"));
+let mastered = new Set(JSON.parse(localStorage.getItem("tcm_mastered") || "[]"));
+
 
 const cardEl = document.getElementById("card");
 const frontText = document.getElementById("frontText");
@@ -2384,6 +2392,8 @@ function rebuildCards() {
   if (onlyBookmarkedCb.checked) {
     raw = raw.filter(c => bookmarks.has(c.uid));
   }
+   const totalInSelection = raw.length;
+ raw = raw.filter(c => !mastered.has(c.uid));
 
   const reverse = directionSel.value === "reverse";
   cards = raw.map(c => reverse ? { front: c.back, back: c.front, sub: c.sub, uid: c.uid } : c);
@@ -2464,7 +2474,10 @@ document.getElementById("checkHerbsBtn").style.display = "none";
   backSub.textContent = c.sub || "";
   frontLabel.textContent = directionSel.value === "reverse" ? "Antwort" : "Frage";
   backLabel.textContent = directionSel.value === "reverse" ? "Frage" : "Antwort";
-  progress.textContent = "Karte " + (currentIndex + 1) + " von " + cards.length;
+   const seenPercent = Math.round(((currentIndex + 1) / cards.length) * 100);
+ progress.textContent = "Karte " + (currentIndex + 1) + " von " + cards.length + " (" + seenPercent + " %)";
+ document.getElementById("progressFill").style.width = seenPercent + "%";
+ document.getElementById("masteredCount").textContent = mastered.size
 
   // Elementfarbe + Symbol anwenden
   const info = getElementInfo(c.sub);
@@ -2701,6 +2714,112 @@ document.getElementById("searchInput").addEventListener("input", (e) => {
     rebuildCards();
   }
 });
+  // Beherrschte Karten ("Kann ich")
+document.getElementById("masteredBtn").addEventListener("click", () => {
+ if (!cards.length) return;
+ mastered.add(cards[currentIndex].uid);
+ localStorage.setItem("tcm_mastered", JSON.stringify(Array.from(mastered)));
+ const keepIndex = currentIndex;
+ rebuildCards();
+ if (cards.length) {
+   currentIndex = Math.min(keepIndex, cards.length - 1);
+   render();
+ }
+});
+
+document.getElementById("clearMasteredBtn").addEventListener("click", () => {
+ mastered.clear();
+ localStorage.setItem("tcm_mastered", "[]");
+ rebuildCards();
+});
+
+// Export / Import der Merkliste & beherrschten Karten
+document.getElementById("exportBtn").addEventListener("click", () => {
+ const data = JSON.stringify({ bookmarks: Array.from(bookmarks), mastered: Array.from(mastered) });
+ const blob = new Blob([data], { type: "application/json" });
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = "tcm-lernstand.json";
+ a.click();
+});
+
+document.getElementById("importBtn").addEventListener("click", () => {
+ document.getElementById("importFile").click();
+});
+
+document.getElementById("importFile").addEventListener("change", (e) => {
+ const file = e.target.files[0];
+ if (!file) return;
+ const reader = new FileReader();
+ reader.onload = (ev) => {
+   try {
+     const parsed = JSON.parse(ev.target.result);
+     if (parsed.bookmarks) bookmarks = new Set(parsed.bookmarks);
+     if (parsed.mastered) mastered = new Set(parsed.mastered);
+     localStorage.setItem("tcm_bookmarks", JSON.stringify(Array.from(bookmarks)));
+     localStorage.setItem("tcm_mastered", JSON.stringify(Array.from(mastered)));
+     rebuildCards();
+     alert("Lernstand erfolgreich geladen!");
+   } catch (err) {
+     alert("Fehler beim Laden der Datei.");
+   }
+ };
+ reader.readAsText(file);
+});
+
+  // Beherrschte Karten ("Kann ich")
+document.getElementById("masteredBtn").addEventListener("click", () => {
+ if (!cards.length) return;
+ mastered.add(cards[currentIndex].uid);
+ localStorage.setItem("tcm_mastered", JSON.stringify(Array.from(mastered)));
+ const keepIndex = currentIndex;
+ rebuildCards();
+ if (cards.length) {
+   currentIndex = Math.min(keepIndex, cards.length - 1);
+   render();
+ }
+});
+
+document.getElementById("clearMasteredBtn").addEventListener("click", () => {
+ mastered.clear();
+ localStorage.setItem("tcm_mastered", "[]");
+ rebuildCards();
+});
+
+// Export / Import der Merkliste & beherrschten Karten
+document.getElementById("exportBtn").addEventListener("click", () => {
+ const data = JSON.stringify({ bookmarks: Array.from(bookmarks), mastered: Array.from(mastered) });
+ const blob = new Blob([data], { type: "application/json" });
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = "tcm-lernstand.json";
+ a.click();
+});
+
+document.getElementById("importBtn").addEventListener("click", () => {
+ document.getElementById("importFile").click();
+});
+
+document.getElementById("importFile").addEventListener("change", (e) => {
+ const file = e.target.files[0];
+ if (!file) return;
+ const reader = new FileReader();
+ reader.onload = (ev) => {
+   try {
+     const parsed = JSON.parse(ev.target.result);
+     if (parsed.bookmarks) bookmarks = new Set(parsed.bookmarks);
+     if (parsed.mastered) mastered = new Set(parsed.mastered);
+     localStorage.setItem("tcm_bookmarks", JSON.stringify(Array.from(bookmarks)));
+     localStorage.setItem("tcm_mastered", JSON.stringify(Array.from(mastered)));
+     rebuildCards();
+     alert("Lernstand erfolgreich geladen!");
+   } catch (err) {
+     alert("Fehler beim Laden der Datei.");
+   }
+ };
+ reader.readAsText(file);
+});
+
 buildTopicUI();
 rebuildCards();
 </script>
