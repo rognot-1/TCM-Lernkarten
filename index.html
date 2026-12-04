@@ -1515,6 +1515,16 @@ const paozhiData = [
   { frage: "Tee: Anwendung & Dosierung", antwort: "Dosierung: 1 gestrichener TL Droge auf 1 Tasse Wasser (150–200 ml).\nTagesmenge: 2–3 Tassen.\nKinder: Halbe Dosierung.\nDauer: Teekur 4–6 Wochen, danach pausieren oder Rezept wechseln.\nBitterstoffe: ½ Std. vor der Mahlzeit einnehmen.", sub: "Tee" },
   { frage: "Tee: Rezeptur-Abkürzungen", antwort: "Rp. = Recipe (Rezept)\naa. = ana partes aequales (zu gleichen Teilen)\nM.f. = misce fiat (Mische und mache daraus)\nspec. = species (Tee)\nD.S. = da signa (Dosierung/Einnahme)\nconc./concisus = geschnitten\ntot./totus = ganz\ncont./contusus = zerstossen\npulv./pulvis = pulverisiert", sub: "Tee" }
 ];
+  // Pao Zhi (TCM-Verarbeitung)
+const paozhiTcmData = [
+  { frage: "Pao Zhi: Was ist das Ziel?", antwort: "Pao Zhi ist die Kunst der Aufbereitung von Arzneimitteln in der TCM.\nZiele:\n1. Veränderung der Wirkrichtung (z.B. nach oben/unten).\n2. Veränderung der Funktion/Wirkung (z.B. tonisierend statt kühlend).\n3. Verbesserung der Aufnahme (Resorption).\n4. Verminderung der Toxizität.\n5. Entfernen unangenehmer Gerüche.", sub: "Pao Zhi" },
+  { frage: "Pao Zhi: Chao (Braten/Rösten)", antwort: "Definition: Braten oder Rösten der Droge in einem Topf (oft ohne Zusatz).\nWirkung: Mildert die Kälte, stärkt die Milz, verändert die Wirkrichtung. Je nach Stärke (leicht, gelb, schwarz) ändert sich die Wirkung.", sub: "Pao Zhi" },
+  { frage: "Pao Zhi: Zhi (Braten mit Honig)", antwort: "Definition: Braten der Droge mit Honigwasser.\nWirkung: Stärkt die tonisierende Wirkung, befeuchtet die Lunge, harmonisiert die Mitte. Klassisches Beispiel: Zhi Gan Cao (honiggebratene Süssholzwurzel).", sub: "Pao Zhi" },
+  { frage: "Pao Zhi: Duan (Kalzinieren)", antwort: "Definition: Starkes Erhitzen (oft bei Mineralien oder Schalen).\nWirkung: Macht harte Substanzen weicher, erleichtert das Pulverisieren und verändert die Wirkung (z.B. bei Long Gu).", sub: "Pao Zhi" },
+  { frage: "Pao Zhi: Yan (Rösten mit Salz)", antwort: "Definition: Braten der Droge mit Salzwasser.\nWirkung: Führt die Wirkung nach unten (zu den Nieren), stärkt die Nieren, wirkt oft weichmachend.", sub: "Pao Zhi" },
+  { frage: "Pao Zhi: Cu (Rösten mit Essig)", antwort: "Definition: Braten der Droge mit Essig.\nWirkung: Führt die Wirkung zur Leber, stoppt Blutungen, löst Stasen. Oft bei Kräutern, die das Blut bewegen.", sub: "Pao Zhi" },
+  { frage: "Pao Zhi: Jiu (Rösten mit Alkohol/Wein)", antwort: "Definition: Braten der Droge mit Reiswein.\nWirkung: Fördert die Zirkulation, wärmt die Meridiane, führt die Wirkung nach oben. Oft bei tonisierenden Kräutern.", sub: "Pao Zhi" }
+];
   
 /* ============ THEMEN ============ */
 const themen = [];
@@ -1727,11 +1737,17 @@ themen.push({
   kategorie: "CAM-Rezepturen",
   builder: () => camRezepturData.map(d => ({ front: d.frage, back: d.antwort, sub: d.sub }))
 });
+ themen.push({
+  id: "paozhi_west",
+  label: "Zubereitung: Tee, Tinktur & Salbe",
+  kategorie: "Heilpflanzenzubereitung (West)",
+  builder: () => paozhiData.filter(d => d.sub === "Tee" || d.sub === "Tinktur" || d.sub === "Salbe").map(d => ({ front: d.frage, back: d.antwort, sub: d.sub }))
+});
   themen.push({
-  id: "paozhi",
-  label: "CAM: Heilpflanzenzubereitung (Pao Zhi)",
-  kategorie: "CAM-Heilpflanzenzubereitung",
-  builder: () => paozhiData.map(d => ({ front: d.frage, back: d.antwort, sub: d.sub }))
+  id: "paozhi_tcm",
+  label: "Pao Zhi (TCM-Verarbeitung)",
+  kategorie: "Heilpflanzenzubereitung (Pao Zhi)",
+  builder: () => paozhiTcmData.map(d => ({ front: d.frage, back: d.antwort, sub: d.sub }))
 });
 themen.push({
   id: "lok_lu_di",
