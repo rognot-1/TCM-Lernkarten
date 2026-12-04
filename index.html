@@ -1651,12 +1651,7 @@ themen.push({ id: "zunge", label: "Zunge", kategorie: "Zunge & Puls", builder: (
 themen.push({ id: "puls", label: "Puls", kategorie: "Zunge & Puls", builder: () => zungpulsData.filter(d => d.sub && d.sub.startsWith("Puls")).map(d => ({ front: d.frage, back: d.antwort, sub: d.sub || "" })) });
 themen.push({ id: "muster", label: "TCM-Muster (Macciocia)", kategorie: "TCM-Muster", builder: () => musterData.map(d => ({ front: d.frage, back: d.antwort, sub: d.sub || "" })) });
 themen.push({ id: "cam_muster", label: "CAM-Muster (59–70)", kategorie: "CAM-Muster", builder: () => musterData.filter((_, idx) => camMusterNummern.includes(idx + 1)).map(d => ({ front: d.frage, back: d.antwort, sub: (d.sub || "") + " – CAM" })) }); 
-themen.push({
- id: "cam_arznei_qi",
- label: "CAM: Tonisieren Qi",
- kategorie: "CAM-Einzelarzneien",
- builder: () => camArzneiData.filter(d => d.sub === "01_Tonisieren_Qi").map(d => ({ front: d.frage, back: d.antwort, sub: d.sub }))
-});
+themen.push({ id: "cam_arznei_qi", label: "CAM: Tonisieren Qi", kategorie: "CAM-Einzelarzneien", builder: () => camArzneiData.filter(d => d.sub === "01_Tonisieren_Qi").map(d => ({ front: d.frage, back: d.antwort, sub: d.sub })) });
   themen.push({
   id: "cam_arznei_xue",
   label: "CAM: Tonisieren Xue",
