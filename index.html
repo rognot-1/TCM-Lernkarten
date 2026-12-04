@@ -115,6 +115,7 @@
 </div>
   <div class="controls" style="margin-top:1rem;">
   <button id="shuffleBtn">Zufällig mischen</button>
+  <button id="examBtn" class="primary">🎯 Prüfungsrunde (20)</button>
   <button id="resetBtn">Zurücksetzen</button>
 </div>
 
@@ -833,6 +834,14 @@ const lokData = [
   { frage: "Brustkorb 7: Übersicht nach Intercostalraum", antwort: "1. ICR: Ren 20 | Ni 26 | Ma 14 | Lu 1\n2. ICR: Ren 19 | Ni 25 | Ma 15 | Mi 20\n3. ICR: Ren 18 | Ni 24 | Ma 16 | Mi 19\n4. ICR: Ren 17 | Ni 23 | Ma 17 | Pe 1 (5 Cun) | Mi 18 | Gb 22/23 (Seite)\n5. ICR: Ni 22 | Ma 18 | Mi 17\n6. ICR: Le 14 | Mi 21 (Seite)\n7. ICR: Gb 24\n\nAbstände von der Mittellinie: Ren 0 – Ni 2 – Ma 4 – Pe 1 (5) – Mi/Lu 6 Cun.", sub: "Brustkorb-Schema" },
   { frage: "Brustkorb 8: Sicherheit am Thorax", antwort: "Pneumothorax-Gefahr: Alle Punkte am Thorax nur flach und schräg stechen (0,3–0,8 Cun, ICR entlang).\nMa 17: nie nadeln und keine Moxa.\nMa 12 und Ma 11: Pleurakuppe und A. subclavia, flach.\nRen 22: erst senkrecht ca. 0,2 Cun, dann die Nadelspitze nach unten hinter das Sternum richten (Trachea, Aortenbogen), nur mit Übung.\nRen 17: schräg nach unten, flach (Sternum, Foramen sternale).\nMi 21, Le 14, Gb 24: schräg entlang des ICR (Leber und Milz liegen darunter).\nGb 25 und Le 13: nicht tief senkrecht (Niere, Milz).\nPe 1: schräg nach lateral, flach.", sub: "Brustkorb-Schema" }
 ];
+  const lokLeitbahnData = [
+  { frage: "Leitbahnen 1: Flussrichtung der 4 Gruppen", antwort: "Yin-Leitbahnen des Arms (Lu, Pe, He): Brust → Hand\nYang-Leitbahnen des Arms (Di, SJ, Dü): Hand → Kopf\nYang-Leitbahnen des Beins (Ma, Gb, Bl): Kopf → Fuss\nYin-Leitbahnen des Beins (Mi, Le, Ni): Fuss → Brust\n\nDie Nummerierung folgt immer der Flussrichtung: Punkt 1 am Anfang, höchste Nummer am Ende.\nDu Mai: Du 1 (Damm) → Du 28 (Oberlippenbändchen), aufsteigend.\nRen Mai: Ren 1 (Damm) → Ren 24 (Kinnlippenrinne), aufsteigend.", sub: "Leitbahn-Schema" },
+  { frage: "Leitbahnen 2: Anfang, Ende und Anzahl aller 12 Leitbahnen", antwort: "Lu: Lu 1 Zhongfu → Lu 11 Shaoshang (11)\nDi: Di 1 Shangyang → Di 20 Yingxiang (20)\nMa: Ma 1 Chengqi → Ma 45 Lidui (45)\nMi: Mi 1 Yinbai → Mi 21 Dabao (21)\nHe: He 1 Jiquan → He 9 Shaochong (9)\nDü: Dü 1 Shaoze → Dü 19 Tinggong (19)\nBl: Bl 1 Jingming → Bl 67 Zhiyin (67)\nNi: Ni 1 Yongquan → Ni 27 Shufu (27)\nPe: Pe 1 Tianchi → Pe 9 Zhongchong (9)\nSJ: SJ 1 Guanchong → SJ 23 Sizhukong (23)\nGb: Gb 1 Tongziliao → Gb 44 Zuqiaoyin (44)\nLe: Le 1 Dadun → Le 14 Qimen (14)\n\nZahlenreihe: 11 – 20 – 45 – 21 – 9 – 19 – 67 – 27 – 9 – 23 – 44 – 14 (zusammen 309).\nDazu Du 28 und Ren 24: insgesamt 361 klassische Punkte.", sub: "Leitbahn-Schema" },
+  { frage: "Leitbahnen 3: Der Kreislauf mit Anschlussstellen", antwort: "Hand (Yin → Yang):\nLu 11 → Di 1 (Zeigefinger, Abzweig von Lu 7)\nHe 9 → Dü 1 (kleiner Finger)\nPe 9 → SJ 1 (Ringfinger, Abzweig von Pe 8)\n\nGesicht (Yang → Yang):\nDi 20 → Ma 1 (Nase/Auge)\nDü 19 → Bl 1 (innerer Augenwinkel, Ast über die Wange)\nSJ 23 → Gb 1 (äusserer Augenwinkel)\n\nFuss (Yang → Yin):\nMa 45 → Mi 1 (grosse Zehe, Abzweig von Ma 42)\nBl 67 → Ni 1 (Fusssohle)\nGb 44 → Le 1 (grosse Zehe, Abzweig von Gb 41)\n\nBrust (Yin → Yin):\nMi 21 → He 1 (über das Herz)\nNi 27 → Pe 1 (Brust)\nLe 14 → Lu 1 (über die Lunge)\n\nMerkhilfe: Je drei Anschlüsse an Hand, Gesicht, Fuss und Brust. Die Reihenfolge Lu – Di – Ma – Mi – He – Dü – Bl – Ni – Pe – SJ – Gb – Le – Lu ist der Qi-Kreislauf.", sub: "Leitbahn-Schema" },
+  { frage: "Leitbahnen 4: Organuhr (Maximalzeit)", antwort: "Lunge: 3–5 Uhr\nDickdarm: 5–7 Uhr\nMagen: 7–9 Uhr\nMilz: 9–11 Uhr\nHerz: 11–13 Uhr\nDünndarm: 13–15 Uhr\nBlase: 15–17 Uhr\nNiere: 17–19 Uhr\nPerikard: 19–21 Uhr\nSanjiao: 21–23 Uhr\nGallenblase: 23–1 Uhr\nLeber: 1–3 Uhr\n\nMerkhilfe: Die Uhr folgt dem Kreislauf, jede Leitbahn bekommt 2 Stunden. Gegenüberliegende Zeiten sind Gegenspieler (z. B. Leber 1–3 und Magen... prüfe das Schema in deinem Skript).", sub: "Leitbahn-Schema" },
+  { frage: "Leitbahnen 5: Gemeinsamkeit der Anschlusspunkte (Jing-Brunnen)", antwort: "Fast alle Anfangs- und Endpunkte an Fingern und Zehen sind Jing-Brunnenpunkte:\nLu 11, Di 1, Ma 45, Mi 1, He 9, Dü 1, Bl 67, Ni 1, Pe 9, SJ 1, Gb 44, Le 1.\n\nAnfangspunkte am Gesicht und an der Brust (Di 20, Ma 1, Dü 19, Bl 1, SJ 23, Gb 1, Lu 1, He 1, Pe 1) sind keine Brunnenpunkte.\n\nKlinischer Nutzen: Jing-Punkte werden bei Notfällen, Bewusstseinsstörung und akuter Fülle genadelt oder angeritzt.", sub: "Leitbahn-Schema" }
+];
+
 
 const kombiData = [];
   kombiData.push(
@@ -1929,7 +1938,156 @@ themen.push({
   kategorie: "Phytotherapie",
   builder: () => phytotherapieData.map(d => ({ front: d.frage, back: d.antwort, sub: d.sub }))
 });
-  
+
+  /* ============ PRÜFUNGSMIX ============ */
+const quizRuecken = [
+  { w: "T1", du: "Du 13 Taodao", i: "Bl 11 Dazhu", a: "" },
+  { w: "T2", du: "", i: "Bl 12 Fengmen", a: "Bl 41 Fufen" },
+  { w: "T3", du: "Du 12 Shenzhu", i: "Bl 13 Feishu", a: "Bl 42 Pohu" },
+  { w: "T4", du: "", i: "Bl 14 Jueyinshu", a: "Bl 43 Gaohuangshu" },
+  { w: "T5", du: "Du 11 Shendao", i: "Bl 15 Xinshu", a: "Bl 44 Shentang" },
+  { w: "T6", du: "Du 10 Lingtai", i: "Bl 16 Dushu", a: "Bl 45 Yixi" },
+  { w: "T7", du: "Du 9 Zhiyang", i: "Bl 17 Geshu", a: "Bl 46 Geguan" },
+  { w: "T8", du: "", i: "Yishu (M-BW-12, Extrapunkt)", a: "" },
+  { w: "T9", du: "Du 8 Jinsuo", i: "Bl 18 Ganshu", a: "Bl 47 Hunmen" },
+  { w: "T10", du: "Du 7 Zhongshu", i: "Bl 19 Danshu", a: "Bl 48 Yanggang" },
+  { w: "T11", du: "Du 6 Jizhong", i: "Bl 20 Pishu", a: "Bl 49 Yishe" },
+  { w: "T12", du: "", i: "Bl 21 Weishu", a: "Bl 50 Weicang" },
+  { w: "L1", du: "Du 5 Xuanshu", i: "Bl 22 Sanjiaoshu", a: "Bl 51 Huangmen" },
+  { w: "L2", du: "Du 4 Mingmen", i: "Bl 23 Shenshu", a: "Bl 52 Zhishi" },
+  { w: "L3", du: "", i: "Bl 24 Qihaishu", a: "" },
+  { w: "L4", du: "Du 3 Yaoyangguan", i: "Bl 25 Dachangshu", a: "" },
+  { w: "L5", du: "", i: "Bl 26 Guanyuanshu", a: "" }
+];
+
+const quizKopf = [
+  { h: "0,5", p: ["Du 24 Shenting", "Bl 3 Meichong (über der Augenbraue)", "Bl 4 Quchai (1,5 lateral)", "Gb 15 Toulinqi (2,25 lateral)"] },
+  { h: "1", p: ["Du 23 Shangxing", "Bl 5 Wuchu (1,5 lateral)"] },
+  { h: "2", p: ["Du 22 Xinhui", "Gb 16 Muchuang (2,25 lateral)"] },
+  { h: "2,5", p: ["Bl 6 Chengguang (1,5 lateral)"] },
+  { h: "3,5", p: ["Du 21 Qianding", "Gb 17 Zhengying (2,25 lateral)"] },
+  { h: "4", p: ["Bl 7 Tongtian (1,5 lateral)"] },
+  { h: "5", p: ["Du 20 Baihui", "Gb 18 Chengling (2,25 lateral)"] },
+  { h: "5,5", p: ["Bl 8 Luoque (1,5 lateral)"] },
+  { h: "6,5", p: ["Du 19 Houding"] },
+  { h: "8", p: ["Du 18 Qiangjian"] },
+  { h: "9,5", z: " (Höhe der Protuberantia occipitalis externa)", p: ["Du 17 Naohu", "Bl 9 Yuzhen (1,3 lateral)", "Gb 19 Naokong (2,25 lateral)"] }
+];
+
+const quizThorax = [
+  { icr: "1. ICR", p: ["Ren 20 Huagai (Mittellinie)", "Ni 26 Yuzhong (2 Cun)", "Ma 14 Kufang (4 Cun)", "Lu 1 Zhongfu (6 Cun)"] },
+  { icr: "2. ICR", p: ["Ren 19 Zigong (Mittellinie)", "Ni 25 Shencang (2 Cun)", "Ma 15 Wuyi (4 Cun)", "Mi 20 Zhourong (6 Cun)"] },
+  { icr: "3. ICR", p: ["Ren 18 Yutang (Mittellinie)", "Ni 24 Lingxu (2 Cun)", "Ma 16 Yingchuang (4 Cun)", "Mi 19 Xiongxiang (6 Cun)"] },
+  { icr: "4. ICR", p: ["Ren 17 Tanzhong (Mittellinie)", "Ni 23 Shenfeng (2 Cun)", "Ma 17 Ruzhong (4 Cun, Brustwarze)", "Pe 1 Tianchi (5 Cun)", "Mi 18 Tianxi (6 Cun)", "Gb 22 Yuanye (mittlere Axillarlinie)"] },
+  { icr: "5. ICR", p: ["Ni 22 Bulang (2 Cun)", "Ma 18 Rugen (4 Cun)", "Mi 17 Shidou (6 Cun)"] },
+  { icr: "6. ICR", p: ["Le 14 Qimen (4 Cun, unter der Brustwarze)", "Mi 21 Dabao (mittlere Axillarlinie)"] },
+  { icr: "7. ICR", p: ["Gb 24 Riyue (4 Cun, unter der Brustwarze)"] }
+];
+
+const quizTS = [
+  { n: "Lunge (Lu)", e: "Metall", t: "Lu 9 Taiyuan", s: "Lu 5 Chize" },
+  { n: "Dickdarm (Di)", e: "Metall", t: "Di 11 Quchi", s: "Di 2 Erjian" },
+  { n: "Magen (Ma)", e: "Erde", t: "Ma 41 Jiexi", s: "Ma 45 Lidui" },
+  { n: "Milz (Mi)", e: "Erde", t: "Mi 2 Dadu", s: "Mi 5 Shangqiu" },
+  { n: "Herz (He)", e: "Feuer", t: "He 9 Shaochong", s: "He 7 Shenmen" },
+  { n: "Dünndarm (Dü)", e: "Feuer", t: "Dü 3 Houxi", s: "Dü 8 Xiaohai" },
+  { n: "Blase (Bl)", e: "Wasser", t: "Bl 67 Zhiyin", s: "Bl 65 Shugu" },
+  { n: "Niere (Ni)", e: "Wasser", t: "Ni 7 Fuliu", s: "Ni 1 Yongquan" },
+  { n: "Perikard (Pe)", e: "Feuer", t: "Pe 9 Zhongchong", s: "Pe 7 Daling" },
+  { n: "Sanjiao (SJ)", e: "Feuer", t: "SJ 3 Zhongzhu", s: "SJ 10 Tianjing" },
+  { n: "Gallenblase (Gb)", e: "Holz", t: "Gb 43 Xiaxi", s: "Gb 38 Yangfu" },
+  { n: "Leber (Le)", e: "Holz", t: "Le 8 Ququan", s: "Le 2 Xingjian" }
+];
+
+const quizLeitbahn = [
+  { n: "Lunge (Lu)", a: "Lu 1 Zhongfu", e: "Lu 11 Shaoshang", z: 11, ziel: "Di 1 Shangyang (Zeigefinger)" },
+  { n: "Dickdarm (Di)", a: "Di 1 Shangyang", e: "Di 20 Yingxiang", z: 20, ziel: "Ma 1 Chengqi (Gesicht)" },
+  { n: "Magen (Ma)", a: "Ma 1 Chengqi", e: "Ma 45 Lidui", z: 45, ziel: "Mi 1 Yinbai (grosse Zehe)" },
+  { n: "Milz (Mi)", a: "Mi 1 Yinbai", e: "Mi 21 Dabao", z: 21, ziel: "He 1 Jiquan (Brust, über das Herz)" },
+  { n: "Herz (He)", a: "He 1 Jiquan", e: "He 9 Shaochong", z: 9, ziel: "Dü 1 Shaoze (kleiner Finger)" },
+  { n: "Dünndarm (Dü)", a: "Dü 1 Shaoze", e: "Dü 19 Tinggong", z: 19, ziel: "Bl 1 Jingming (innerer Augenwinkel)" },
+  { n: "Blase (Bl)", a: "Bl 1 Jingming", e: "Bl 67 Zhiyin", z: 67, ziel: "Ni 1 Yongquan (Fusssohle)" },
+  { n: "Niere (Ni)", a: "Ni 1 Yongquan", e: "Ni 27 Shufu", z: 27, ziel: "Pe 1 Tianchi (Brust)" },
+  { n: "Perikard (Pe)", a: "Pe 1 Tianchi", e: "Pe 9 Zhongchong", z: 9, ziel: "SJ 1 Guanchong (Ringfinger)" },
+  { n: "Sanjiao (SJ)", a: "SJ 1 Guanchong", e: "SJ 23 Sizhukong", z: 23, ziel: "Gb 1 Tongziliao (äusserer Augenwinkel)" },
+  { n: "Gallenblase (Gb)", a: "Gb 1 Tongziliao", e: "Gb 44 Zuqiaoyin", z: 44, ziel: "Le 1 Dadun (grosse Zehe)" },
+  { n: "Leber (Le)", a: "Le 1 Dadun", e: "Le 14 Qimen", z: 14, ziel: "Lu 1 Zhongfu (Brust, über die Lunge)" }
+];
+
+function punktName(s) { return s.split(" (")[0]; }
+
+function buildQuizRuecken() {
+  const out = [];
+  quizRuecken.forEach(r => {
+    const zeilen = [];
+    if (r.du) zeilen.push("Mittellinie: " + r.du);
+    if (r.i) zeilen.push("1,5 Cun lateral: " + r.i);
+    if (r.a) zeilen.push("3 Cun lateral: " + r.a);
+    out.push({ front: "Rücken: Welche Punkte liegen auf Höhe " + r.w + "?", back: zeilen.join("\n"), sub: "Prüfungsmix – Rücken" });
+    [["Mittellinie", r.du], ["1,5 Cun lateral", r.i], ["3 Cun lateral", r.a]].forEach(([art, p]) => {
+      if (!p) return;
+      out.push({ front: "Rücken: Auf welcher Wirbelhöhe liegt " + punktName(p) + "?", back: r.w + " (" + art + ")", sub: "Prüfungsmix – Rücken" });
+    });
+  });
+  return out;
+}
+
+function buildQuizKopf() {
+  const out = [];
+  quizKopf.forEach(r => {
+    out.push({ front: "Kopf: Welche Punkte liegen " + r.h + " Cun hinter dem vorderen Haaransatz" + (r.z || "") + "?", back: r.p.join("\n"), sub: "Prüfungsmix – Kopf" });
+    r.p.forEach(p => {
+      out.push({ front: "Kopf: Wie viele Cun hinter dem vorderen Haaransatz liegt " + punktName(p) + "?", back: r.h + " Cun" + (r.z || ""), sub: "Prüfungsmix – Kopf" });
+    });
+  });
+  return out;
+}
+
+function buildQuizThorax() {
+  const out = [];
+  quizThorax.forEach(r => {
+    out.push({ front: "Brustkorb: Welche Punkte liegen im " + r.icr + "?", back: r.p.join("\n"), sub: "Prüfungsmix – Brustkorb" });
+    r.p.forEach(p => {
+      out.push({ front: "Brustkorb: In welchem ICR liegt " + punktName(p) + "?", back: r.icr, sub: "Prüfungsmix – Brustkorb" });
+    });
+  });
+  return out;
+}
+
+function buildQuizFuenfShu() {
+  const out = [];
+  const namen = ["Jing-Brunnen", "Ying-Quelle", "Shu-Strom", "Jing-Fluss", "He-Meer"];
+  const felder = ["jing", "ying", "shu", "jingfluss", "he"];
+  const elYin = ["Holz", "Feuer", "Erde", "Metall", "Wasser"];
+  const elYang = ["Metall", "Wasser", "Holz", "Feuer", "Erde"];
+  [[fuenfShuYin, elYin, "Yin"], [fuenfShuYang, elYang, "Yang"]].forEach(([liste, el, art]) => {
+    liste.forEach(m => {
+      felder.forEach((f, i) => {
+        out.push({ front: "Fünf Shu " + m.meridian + ": " + namen[i] + "?", back: m[f] + "\nElement: " + el[i] + " (" + art + "-Leitbahn)", sub: m.meridian + " – Fünf Shu" });
+      });
+    });
+  });
+  quizTS.forEach(r => {
+    out.push({ front: "Mutter-Sohn: Tonisier- und Sedierpunkt der Leitbahn " + r.n + "?", back: "Element: " + r.e + "\nTonisieren: " + r.t + "\nSedieren: " + r.s, sub: r.n + " – Fünf Shu" });
+  });
+  return out;
+}
+
+function buildQuizLeitbahn() {
+  const out = [];
+  quizLeitbahn.forEach(r => {
+    out.push({ front: "Leitbahn " + r.n + ": Erster und letzter Punkt, Anzahl der Punkte?", back: r.a + " → " + r.e + "\nAnzahl: " + r.z, sub: r.n + " – Leitbahn" });
+    out.push({ front: "Leitbahn " + r.n + ": Wohin führt der Kreislauf nach " + r.e.split(" ")[0] + " " + r.e.split(" ")[1] + "?", back: r.ziel, sub: r.n + " – Leitbahn" });
+  });
+  return out;
+}
+
+themen.push({ id: "mix_rueck", label: "Mix: Rücken (Wirbelhöhe)", kategorie: "Prüfungsmix", builder: buildQuizRuecken });
+themen.push({ id: "mix_kopf", label: "Mix: Kopflinien (Cun)", kategorie: "Prüfungsmix", builder: buildQuizKopf });
+themen.push({ id: "mix_thorax", label: "Mix: Brustkorb (ICR)", kategorie: "Prüfungsmix", builder: buildQuizThorax });
+themen.push({ id: "mix_fuenfshu", label: "Mix: Fünf Shu & Mutter-Sohn", kategorie: "Prüfungsmix", builder: buildQuizFuenfShu });
+themen.push({ id: "mix_leitbahn", label: "Mix: Leitbahnen Anfang/Ende", kategorie: "Prüfungsmix", builder: buildQuizLeitbahn });
+
 /* ============ UI ============ */
 let cards = [];
 let currentIndex = 0;
@@ -2338,6 +2496,17 @@ document.getElementById("backToRecipeBtn").addEventListener("click", backToRecip
 document.getElementById("shuffleBtn").addEventListener("click", () => {
   for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp; }
   currentIndex = 0; render();
+});
+document.getElementById("examBtn").addEventListener("click", () => {
+  if (!cards.length) return;
+  const pool = cards.slice();
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  cards = pool.slice(0, 20);
+  currentIndex = 0;
+  render();
 });
 document.getElementById("selectAll").addEventListener("click", () => {
   topicContainer.querySelectorAll("input").forEach(cb => { cb.checked = true; cb.indeterminate = false; });
