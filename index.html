@@ -2620,7 +2620,8 @@ cardEl.addEventListener("click", (e) => {
   if (e.target.closest("button")) return;   // Buttons auf der Karte drehen nicht mit
   flip();
 });
-..... der Fehler).addEventListener("click", () => {
+  
+document.getElementById("examBtn").addEventListener("click", () => {
   if (!cards.length) return;
   const pool = cards.slice();
   for (let i = pool.length - 1; i > 0; i--) {
