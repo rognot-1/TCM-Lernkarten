@@ -148,8 +148,7 @@
     </div>
 
 <div class="hint">Klick auf die Karte dreht sie um. Pfeiltasten ← → blättern. Leertaste dreht.</div>
-
- </div>
+</div>
 
 <script>
 /* ============ DATEN ============ */
@@ -1896,6 +1895,27 @@ const verknuepfungen = [
   { muster: "Wind im Taiyang", kombi: "Wind-Kälte (Taiyang): Punkte?" },
   { muster: "Wind Hitze greift die Lunge an", kombi: "Wind-Hitze (Wei Fen): Punkte?" },
   { muster: "Wei Fen Syndrom", kombi: "Wind-Hitze (Wei Fen): Punkte?" }
+  verknuepfungen.push(
+  { muster: "Milz Yang Mangel / Schwäche", kombi: "Milz-Qi-Mangel: Punkte?" },
+  { muster: "Milz kann Blut nicht kontrollieren", kombi: "Milz-Qi-Mangel: Punkte?" },
+  { muster: "Magen Feuer", kombi: "Rebellierendes Magen-Qi: Punkte?" },
+  { muster: "Fülle Hitze in der Lunge", kombi: "Schleim-Hitze in der Lunge: Punkte?" },
+  { muster: "Wind Kälte greift die Lunge an", kombi: "Wind-Kälte (Taiyang): Punkte?" },
+  { muster: "Feuchte Hitze dringt in die Milz ein", kombi: "Feuchte-Hitze im Dickdarm: Punkte?" },
+  { muster: "Feuchte Kälte in der Blase", kombi: "Nieren-Yang-Mangel: Punkte?" },
+  { muster: "Yangming Leitbahn Syndrom", kombi: "Verstopfung (Hitze): Punkte?" },
+  { muster: "Herz Blut Mangel / Schwäche", kombi: "Schlaflosigkeit (Herz-Milz-Mangel): Punkte?" },
+  { muster: "Milz Qi Mangel / Schwäche", kombi: "Schlaflosigkeit (Herz-Milz-Mangel): Punkte?" },
+  { muster: "Nieren Yang Mangel / Schwäche", kombi: "Rückenschmerz (lumbal): Punkte?" },
+  { muster: "Nieren Yin Mangel / Schwäche", kombi: "Rückenschmerz (lumbal): Punkte?" },
+  { muster: "Wind-Kälte-Feuchtigkeit Bi Syndrom", kombi: "Rückenschmerz (lumbal): Punkte?" },
+  { muster: "Wind-Kälte-Feuchtigkeit Bi Syndrom", kombi: "Nackenschmerz / Nackensteifheit: Punkte?" },
+  { muster: "Kälte im Taiyang", kombi: "Nackenschmerz / Nackensteifheit: Punkte?" },
+  { muster: "Wind im Taiyang", kombi: "Nackenschmerz / Nackensteifheit: Punkte?" },
+  { muster: "Leber Blut Stau / Stase / Stagnation", kombi: "Blut-Stase im Uterus: Punkte?" },
+  { muster: "Fülle Kälte im Uterus", kombi: "Blut-Stase im Uterus: Punkte?" }
+);
+
 ];
   // Element-Zuordnung nach sub-Feld
 function getElementInfo(sub) {
@@ -2019,6 +2039,50 @@ function rebuildCards() {
   currentIndex = 0;
   render();
 }
+  function buildLinks(c) {
+  const container = document.getElementById("linkContainer");
+  container.innerHTML = "";
+  container.style.display = "block";
+  if (!c || !c.uid || c.uid.indexOf("::") === -1) return;
+
+  const sep = c.uid.indexOf("::");
+  const themeId = c.uid.slice(0, sep);
+  const title = c.uid.slice(sep + 2);
+
+  let targets = [];
+  if (themeId === "muster" || themeId === "cam_muster") {
+    targets = verknuepfungen
+      .filter(v => v.muster === title)
+      .map(v => ({ title: v.kombi, theme: "kombi", label: "📍 Punkte: " + v.kombi.replace(": Punkte?", "") }));
+  } else if (themeId === "kombi") {
+    targets = verknuepfungen
+      .filter(v => v.kombi === title)
+      .map(v => ({ title: v.muster, theme: "muster", label: "🩺 Muster: " + v.muster }));
+  }
+
+  // Doppelte Ziele entfernen
+  const seen = new Set();
+  targets = targets.filter(t => !seen.has(t.title) && seen.add(t.title));
+  if (!targets.length) return;
+
+  const head = document.createElement("div");
+  head.className = "card-sub";
+  head.textContent = "🔗 Verknüpfungen";
+  container.appendChild(head);
+
+  targets.forEach(t => {
+    const btn = document.createElement("button");
+    btn.className = "link-btn";
+    btn.style.cssText = "display:block; width:100%; margin-top:.3rem;";
+    btn.textContent = formatText(t.label);
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      jumpToCard(t.title, t.theme);
+    });
+    container.appendChild(btn);
+  });
+}
+
 
 function render() {
   saveBookmarks();
@@ -2029,6 +2093,8 @@ function render() {
     bookmarkBtn.textContent = "☆ Merken";
     bookmarkBtn.classList.remove("bookmarked");
     cardEl.classList.remove("flipped");
+    document.getElementById("linkContainer").innerHTML = "";
+document.getElementById("checkHerbsBtn").style.display = "none";
     return;
   }
     const c = cards[currentIndex];
@@ -2057,6 +2123,9 @@ function render() {
   } else {
     checkHerbsBtn.style.display = "none";
   }
+  buildLinks(c);
+backToRecipeBtn.style.display = herbCheckBackup ? "inline-block" : "none";
+
   const isMarked = bookmarks.has(c.uid);
   bookmarkBtn.textContent = isMarked ? "★ Gemerkt" : "☆ Merken";
   bookmarkBtn.classList.toggle("bookmarked", isMarked);
@@ -2114,37 +2183,35 @@ function backToRecipe() {
     render();
   }
 }
-function jumpToCard(title) {
-  // Suche in allen Themen nach der Karte
-  for (const t of themen) {
-    const built = t.builder();
-    const idx = built.findIndex(c => c.front === title);
-    if (idx !== -1) {
-      // Themen-Checkbox aktivieren
-      const cb = topicContainer.querySelector('input[value="' + t.id + '"]');
-      if (cb && !cb.checked) {
-        cb.checked = true;
-        const groupDiv = cb.closest(".topic-group");
-        if (groupDiv) {
-          const catCb = groupDiv.querySelector(".group-title input");
-          const items = groupDiv.querySelectorAll(".topic-items input");
-          const checkedCount = Array.from(items).filter(x => x.checked).length;
-          catCb.checked = true;
-          catCb.indeterminate = checkedCount > 0 && checkedCount < items.length;
-        }
-      }
-      rebuildCards();
-      // Finde die Karte in der aktuellen cards-Liste
-      const targetUid = t.id + "::" + title;
-      const pos = cards.findIndex(c => c.uid === targetUid);
-      if (pos !== -1) {
-        currentIndex = pos;
-        render();
-      }
-      return;
-    }
+function jumpToCard(title, themeId) {
+  const t = themen.find(x => x.id === themeId);
+  if (!t) return;
+
+  // Filter zurücksetzen, damit die Zielkarte sicher in der Liste ist
+  onlyBookmarkedCb.checked = false;
+  document.getElementById("searchInput").value = "";
+  document.querySelectorAll(".topic-items label").forEach(l => l.style.display = "flex");
+
+  // Thema aktivieren und Kategorie-Häkchen nachziehen
+  const cb = topicContainer.querySelector('input[value="' + t.id + '"]');
+  if (cb) {
+    cb.checked = true;
+    const groupDiv = cb.closest(".topic-group");
+    const catCb = groupDiv.querySelector(".group-title input");
+    const items = groupDiv.querySelectorAll(".topic-items input");
+    const checkedCount = Array.from(items).filter(x => x.checked).length;
+    catCb.checked = true;
+    catCb.indeterminate = checkedCount < items.length;
+  }
+
+  rebuildCards();
+  const pos = cards.findIndex(c => c.uid === t.id + "::" + title);
+  if (pos !== -1) {
+    currentIndex = pos;
+    render();
   }
 }
+
 function toggleBookmark() {
   if (!cards.length) return;
   const uid = cards[currentIndex].uid;
@@ -2164,7 +2231,11 @@ function flip() { cardEl.classList.toggle("flipped"); }
 function next() { if (cards.length) { currentIndex = (currentIndex + 1) % cards.length; render(); } }
 function prev() { if (cards.length) { currentIndex = (currentIndex - 1 + cards.length) % cards.length; render(); } }
 
-cardEl.addEventListener("click", flip);
+cardEl.addEventListener("click", (e) => {
+  if (e.target.closest("button")) return;   // Buttons auf der Karte drehen nicht mit
+  flip();
+});
+  
 document.getElementById("nextBtn").addEventListener("click", next);
 document.getElementById("prevBtn").addEventListener("click", prev);
 bookmarkBtn.addEventListener("click", toggleBookmark);
