@@ -117,7 +117,6 @@
    <option value="reverse">Richtung: Antwort → Frage</option>
  </select>
  <label class="toggle-pill"><input type="checkbox" id="onlyBookmarked"> Nur gemerkte</label>
- <label class="toggle-pill"><input type="checkbox" id="showPinyin" checked> Pinyin/Englisch anzeigen</label>
  <label class="toggle-pill"><input type="checkbox" id="hideMastered"> Gekonnte ausblenden</label>
 </div>
 
@@ -2138,9 +2137,9 @@ const progress = document.getElementById("progress");
 const directionSel = document.getElementById("direction");
 const topicContainer = document.getElementById("topicContainer");
 const onlyBookmarkedCb = document.getElementById("onlyBookmarked");
-const showPinyinCb = document.getElementById("showPinyin");
 const bookmarkBtn = document.getElementById("bookmarkBtn");
 const bookmarkCount = document.getElementById("bookmarkCount");
+  
   // Verknüpfungen: Muster <-> Punktkombinationen (über den Kartentitel)
 const verknuepfungen = [
   { muster: "Leber Qi Stau / Stagnation", kombi: "Leber-Qi-Stagnation: Punkte?" },
@@ -2307,8 +2306,7 @@ function saveBookmarks() {
 }
 
 function formatText(text) {
- if (showPinyinCb.checked) return text;
- return text.replace(/\s*\((Pale|Red|Purple|Deep Red|Swollen|Thin|Teeth Marks|Cracks|Thin Coating|Thick Coating|White Coating|Yellow Coating|Dry Coating|Sticky Coating|No Coating \/ Peeled|Fu Mai|Kou Mai|Ge Mai|Chen Mai|Lao Mai|Chi Mai|Jie Mai|Shuo Mai|Cu Mai|Ji Mai|Dong Mai|Xu Mai|Ruo Mai|Xi Mai|Wei Mai|Ru Mai|Duan Mai|San Mai|Shi Mai|Hong Mai|Xian Mai|Jin Mai|Chang Mai|Xian|Ruo|Se|Shuo|Hua|Chen|Chi|Xi|Xu|Fu|Jin|Hong|Da|Shi)\)/g, "");
+  return text;
 }
 
 function buildTopicUI() {
@@ -2654,7 +2652,6 @@ document.getElementById("nextBtn").addEventListener("click", next);
 document.getElementById("prevBtn").addEventListener("click", prev);
 bookmarkBtn.addEventListener("click", toggleBookmark);
 onlyBookmarkedCb.addEventListener("change", rebuildCards);
-showPinyinCb.addEventListener("change", render);
 directionSel.addEventListener("change", rebuildCards);
 document.getElementById("checkHerbsBtn").addEventListener("click", checkHerbs);
 document.getElementById("backToRecipeBtn").addEventListener("click", backToRecipe);
