@@ -69,6 +69,7 @@
   .topic-group.collapsed .topic-items { display:none; }
   .topic-group.collapsed .group-toggle { transform:rotate(-90deg); }
   button.bookmarked { background:#fff3cd; border-color:#ffc107; color:#856404; font-weight:600; }
+  button.mastered-active { background:#e8f5e9; border-color:#2e7d32; color:#2e7d32; font-weight:600; 
   .toggle-pill { display:inline-flex; align-items:center; gap:.4rem; font-size:.85rem; padding:.45rem .8rem; border-radius:8px; border:1px solid var(--border); background:#fff; cursor:pointer; user-select:none; }
   .toggle-pill input { accent-color:var(--primary); }
     .topic-group > .group-title { cursor:pointer; user-select:none; }
@@ -117,6 +118,7 @@
  </select>
  <label class="toggle-pill"><input type="checkbox" id="onlyBookmarked"> Nur gemerkte</label>
  <label class="toggle-pill"><input type="checkbox" id="showPinyin" checked> Pinyin/Englisch anzeigen</label>
+ <label class="toggle-pill"><input type="checkbox" id="hideMastered"> Gekonnte ausblenden</label>
 </div>
 
  <div class="controls" style="margin-top:1rem;">
@@ -2397,10 +2399,11 @@ function rebuildCards() {
   });
 
   if (onlyBookmarkedCb.checked) {
-    raw = raw.filter(c => bookmarks.has(c.uid));
-  }
-   const totalInSelection = raw.length;
- raw = raw.filter(c => !mastered.has(c.uid));
+   raw = raw.filter(c => bookmarks.has(c.uid));
+ }
+ if (document.getElementById("hideMastered")?.checked) {
+   raw = raw.filter(c => !mastered.has(c.uid));
+ }
 
   const reverse = directionSel.value === "reverse";
   cards = raw.map(c => reverse ? { front: c.back, back: c.front, sub: c.sub, uid: c.uid } : c);
@@ -2509,6 +2512,12 @@ backToRecipeBtn.style.display = herbCheckBackup ? "inline-block" : "none";
   const isMarked = bookmarks.has(c.uid);
   bookmarkBtn.textContent = isMarked ? "★ Gemerkt" : "☆ Merken";
   bookmarkBtn.classList.toggle("bookmarked", isMarked);
+   const isMastered = mastered.has(c.uid);
+ const mBtn = document.getElementById("masteredBtn");
+ if (mBtn) {
+   mBtn.textContent = isMastered ? "✓ Gekonnt" : "✓ Kann ich";
+   mBtn.classList.toggle("mastered-active", isMastered);
+ }
 
   cardEl.classList.remove("flipped");
 }
@@ -2719,16 +2728,29 @@ document.getElementById("searchInput").addEventListener("input", (e) => {
     rebuildCards();
   }
 });
-  // Beherrschte Karten ("Kann ich")
+  
+ // Beherrschte Karten ("Kann ich" – freiwillig umschaltbar)
+document.getElementById("hideMastered").addEventListener("change", rebuildCards);
+
 document.getElementById("masteredBtn").addEventListener("click", () => {
  if (!cards.length) return;
- cardEl.classList.remove("flipped");
- mastered.add(cards[currentIndex].uid);
+ const uid = cards[currentIndex].uid;
+ if (mastered.has(uid)) {
+   mastered.delete(uid);
+ } else {
+   mastered.add(uid);
+ }
  localStorage.setItem("tcm_mastered", JSON.stringify(Array.from(mastered)));
- const keepIndex = currentIndex;
- rebuildCards();
- if (cards.length) {
-   currentIndex = Math.min(keepIndex, cards.length - 1);
+ document.getElementById("masteredCount").textContent = mastered.size;
+
+ if (document.getElementById("hideMastered").checked) {
+   const keepIndex = currentIndex;
+   rebuildCards();
+   if (cards.length) {
+     currentIndex = Math.min(keepIndex, cards.length - 1);
+     render();
+   }
+ } else {
    render();
  }
 });
