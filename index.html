@@ -2307,9 +2307,8 @@ function saveBookmarks() {
 }
 
 function formatText(text) {
-  if (showPinyinCb.checked) return text;
-  // Blendet Pinyin und englische Fachbegriffe in Klammern wie (Fu Mai) oder (Pale) aus
-  return text.replace(/\s*\([^)]+\)/g, "");
+ if (showPinyinCb.checked) return text;
+ return text.replace(/\s*\((Pale|Red|Purple|Deep Red|Swollen|Thin|Teeth Marks|Cracks|Thin Coating|Thick Coating|White Coating|Yellow Coating|Dry Coating|Sticky Coating|No Coating \/ Peeled|Fu Mai|Kou Mai|Ge Mai|Chen Mai|Lao Mai|Chi Mai|Jie Mai|Shuo Mai|Cu Mai|Ji Mai|Dong Mai|Xu Mai|Ruo Mai|Xi Mai|Wei Mai|Ru Mai|Duan Mai|San Mai|Shi Mai|Hong Mai|Xian Mai|Jin Mai|Chang Mai|Xian|Ruo|Se|Shuo|Hua|Chen|Chi|Xi|Xu|Fu|Jin|Hong|Da|Shi)\)/g, "");
 }
 
 function buildTopicUI() {
@@ -2657,7 +2656,6 @@ bookmarkBtn.addEventListener("click", toggleBookmark);
 onlyBookmarkedCb.addEventListener("change", rebuildCards);
 showPinyinCb.addEventListener("change", render);
 directionSel.addEventListener("change", rebuildCards);
-document.getElementById("resetBtn").addEventListener("click", () => { currentIndex = 0; render(); });
 document.getElementById("checkHerbsBtn").addEventListener("click", checkHerbs);
 document.getElementById("backToRecipeBtn").addEventListener("click", backToRecipe);
 document.getElementById("shuffleBtn").addEventListener("click", () => {
@@ -2669,8 +2667,31 @@ document.getElementById("shuffleBtn").addEventListener("click", () => {
   render();
 });
 
-document.getElementById("examBtn").addEventListener("click", () => {
+let examActive = false;
+const examBtn = document.getElementById("examBtn");
 
+function endExamMode() {
+  examActive = false;
+  examBtn.textContent = "🎯 Prüfungsrunde (20)";
+  examBtn.style.background = "";
+}
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (examActive) {
+    endExamMode();
+    rebuildCards();
+  } else {
+    currentIndex = 0;
+    render();
+  }
+});
+
+examBtn.addEventListener("click", () => {
+  if (examActive) {
+    endExamMode();
+    rebuildCards();
+    return;
+  }
   if (!cards.length) return;
   const pool = cards.slice();
   for (let i = pool.length - 1; i > 0; i--) {
@@ -2679,8 +2700,12 @@ document.getElementById("examBtn").addEventListener("click", () => {
   }
   cards = pool.slice(0, 20);
   currentIndex = 0;
+  examActive = true;
+  examBtn.textContent = "✕ Prüfungsrunde beenden";
+  examBtn.style.background = "#b85d19";
   render();
 });
+
 document.getElementById("selectAll").addEventListener("click", () => {
   topicContainer.querySelectorAll("input").forEach(cb => { cb.checked = true; cb.indeterminate = false; });
   rebuildCards();
